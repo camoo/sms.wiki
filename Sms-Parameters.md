@@ -4,7 +4,7 @@ Camoo Sarl provides an API to send SMS messages to and from any country across t
 Messages are identified by a unique random ID. And with this ID you can always check the status of the message through the provided endpoint.
 
 ### URI
-`https://api.camoo.cm/v1/sms.json`
+`https://api.camoo.cm/v1/sms.json` **or** `https://api.camoo.cm/v1/sms.xml`
 
 # Send a message
 
@@ -24,3 +24,22 @@ Creates a new message object. Camoo Sarl returns the created message object with
 | ------------- |:-------------:|:-----:|
 | `datacoding`            | string        | Use `plain` when the body contains only GSM 03.38 characters, or you want non GSM 03.38 characters to be replaced. Use `unicode` to be able to send all characters. If you set `auto`, we will set `unicode` or `plain` depending on the body content. **Note:** Using `unicode` will limit the maximum number of characters tot **70** instead of **160**. If message character size exceeds the limit, messages will be concatenated, resulting in separately billed messages. Default: `plain` |
 | `type`     | string        | 	The type of message. Values can be: `sms`,`binary`, or `flash`. Default: `sms` |
+
+##### RETURNS
+Returns a message object if the request was successful. If the request failed, an error object will be returned.
+
+##### DEFINITION
+
+```POST https://api.camoo.cm/v1/sms.json```
+
+###### CURL EXAMPLE REQUEST
+
+```
+$ curl -X POST https://api.camoo.cm/v1/sms.json` \
+-H "User-Agent: CamooSms/ApiClient" \
+-d "api_key=592595095" \
+-d "api_secret=79b89479847b9798479494984" \
+-d "to=+237612345678" \
+-d "from=YourCompany" \
+-d "message=Hello Kmer World! Déjà vu!"
+```
