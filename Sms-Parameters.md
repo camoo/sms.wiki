@@ -3,16 +3,26 @@ Camoo Sarl provides an API to send SMS messages to and from any country across t
 
 Messages are identified by a unique random ID. And with this ID you can always check the status of the message through the provided endpoint.
 
-## URI
+### URI
 `https://api.camoo.cm/v1/sms.json`
 
-ATTRIBUTES
+# Send a message
 
+Creates a new message object. Camoo Sarl returns the created message object with each request. Per request, a max of 50 recipients can be entered.
+
+##### REQUIRED PARAMETERS
 
 | Attribute     | Type          | Description  |
 | ------------- |:-------------:|:-----:|
-| id            | string        | An unique random ID which is created on the CAMOO platform and is returned upon creation of the object. |
-| recipient     | string        | The recipient where this status rapport applies to. |
-| status        | string        | The status of the message sent to the recipient. Possible values: `scheduled`, `sent`, `buffered`, `delivered`, `expired`, `anddelivery_failed` |
-| statusDatetime| datetime      | The time of this status in RFC3339 format date('Y-m-d H:i:s') |
+| `from`     | string        | The sender of the message. This can be a telephone number (including country code) or an alphanumeric string. In case of an alphanumeric string, the maximum length is 11 characters.**Required** |
+| `message`        | string        | The body of the SMS message. **Required** |
+| `to`| string, array      | Recipient that sould receive the sms. You can set single recipient (string) or multiple recipients by using array. **Required** |
 
+##### OPTIONAL PARAMETERS
+
+| Attribute     | Type          | Description  |
+| ------------- |:-------------:|:-----:|
+| `datacoding`            | string        | . |
+| `from`     | string        | The sender of the message. This can be a telephone number (including country code) or an alphanumeric string. In case of an alphanumeric string, the maximum length is 11 characters.**Required** |
+| `message`        | string        | The body of the SMS message. **Required** |
+| `to`| string, array      | Recipient that sould receive the sms. You can set single recipient (string) or multiple recipients by using array. **Required** |
