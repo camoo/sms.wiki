@@ -35,3 +35,25 @@ $ curl -X POST https://api.camoo.cm/v1/sms.json` \
 -d "from=YourCompany" \
 -d "message=Hello Kmer World! Déjà vu!"
 ```
+##### EXAMPLE RESPONSE
+```
+{
+  "_message":"succes",
+  "sms":
+    {
+      "message-count":1,
+      "messages":[
+        {
+          "status":0,
+          "message-id":"85071351",
+          "message":"Hello Kmer World! Deja vu!",
+          "to":"237612345678",
+          "remaining-balance":"4290.96",
+          "message-price":17,
+          "client-ref":"592595095"
+         }
+        ],
+       "code":200
+    }
+  }
+```
