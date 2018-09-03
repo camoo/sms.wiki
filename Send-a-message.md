@@ -57,3 +57,51 @@ $ curl -X POST https://api.camoo.cm/v1/sms.json` \
     }
   }
 ```
+
+###### Example PHP-cUrl
+```php
+$data = array(
+'api_key' => '592595095',
+'api_secret' => '79b89479847b9798479494984',
+'to' => '+237612345678',
+'from' => 'YourCompany',
+'message' => 'Hello Kmer World! Déjà vu!',
+);
+$ch = curl_init();
+curl_setopt($ch, CURLOPT_URL, 'https://api.camoo.cm/v1/sms.json');
+curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
+curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+curl_setopt($ch, CURLOPT_HEADER, 0);
+curl_setopt($ch, CURLOPT_POST, 1);
+curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($data, '', '&'));
+curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+$json = curl_exec($ch);
+$httpcode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+$jsonArry = json_decode($json, true);
+print_r($jsonArry);
+```
+###### Result
+```php
+array (
+  '_message' => 'success',
+  'sms' => 
+  array (
+    'message-count' => 1,
+    'messages' => 
+    array (
+      0 => 
+      array (
+        'status' => 0,
+        'message-id' => '85071351',
+        'message' => 'Hello Kmer World! Deja vu!',
+        'to' => '237612345678',
+        'remaining-balance' => '4290.96',
+        'message-price' => 17,
+        'client-ref' => '592595095',
+      ),
+    ),
+    'code' => 200,
+  ),
+)
+```
