@@ -37,7 +37,7 @@ Reason why we recommend to our API clients to send bulk SMS using an inteligent 
 
 - create an SQL table where temporarily messages will be stored.
 
-Write your cron command queue file that retrieves all contacts from the contact table and message from the message table and sends them SEQUENTIALLY (_**See example above**_). Normally the sending of messages on our sms routes is instantaneous and with this technique, you are sure to enjoy this speed of sending.
+Write your cron command queue file that retrieves all contacts from the contact table and message from the message table and sends them SEQUENTIALLY (_**[See example above](/wiki/How-to-send-Bulk-SMS-from-your-script#send-sms-sequentially)**_). Normally the sending of messages on our sms routes is instantaneous and with this technique, you are sure to enjoy this speed of sending.
 
 - Have a sort of PID-File that prevents the execution of the send cron file, if there is a current shipment
 
