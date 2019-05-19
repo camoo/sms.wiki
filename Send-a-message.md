@@ -16,6 +16,7 @@ Creates a new message object. Camoo Sarl returns the created message object with
 | ------------- |:-------------:|:-----:|
 | `datacoding`            | string        | Use `plain` when the body contains only GSM 03.38 characters, or you want non GSM 03.38 characters to be replaced. Use `unicode` to be able to send all characters. If you set `auto`, we will set `unicode` or `plain` depending on the body content. **Note:** Using `unicode` will limit the maximum number of characters tot **70** instead of **160**. If message character size exceeds the limit, messages will be concatenated, resulting in separately billed messages. Default: `plain` |
 | `type`     | string        | 	The type of message. Values can be: `sms`,`binary`, or `flash`. Default: `sms` |
+| `route`     | string        | The SMS route that is used to send the message. Values can be: `premium`, or `classic`. Default: `premium`. This optional parameter works only for cameroonian mobile phone numbers. When using the `classic` route you can't customize the sender |
 
 ##### RETURNS
 Returns a message object if the request was successful. If the request failed, an error object will be returned.
