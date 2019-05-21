@@ -30,9 +30,9 @@ Returns a message object if the request was successful. If the request failed, a
 
 ```
 $ curl -X POST https://api.camoo.cm/v1/sms.json` \
+-H "X-Api-Key: 592595095" \
+-H "X-Api-Secret: 79b89479847b9798479494984" \
 -H "User-Agent: CamooSms/ApiClient" \
--d "api_key=592595095" \
--d "api_secret=79b89479847b9798479494984" \
 -d "to=+237612345678" \
 -d "from=YourCompany" \
 -d "message=Hello Kmer World! Déjà vu!"
@@ -71,17 +71,22 @@ $data = array(
 );
 $ch = curl_init();
 curl_setopt($ch, CURLOPT_URL, 'https://api.camoo.cm/v1/sms.json');
-curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
-curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-curl_setopt($ch, CURLOPT_HEADER, 0);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+curl_setopt($ch, CURLOPT_HTTPHEADER, [
+            'User-Agent : CamooSms/ApiClient',
+            'X-Api-Key : 592595095' ,
+            'X-Api-Secret: 79b89479847b9798479494984'
+        ]);
+
 curl_setopt($ch, CURLOPT_POST, 1);
 curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($data, '', '&'));
 curl_setopt($ch, CURLOPT_TIMEOUT, 30);
 $json = curl_exec($ch);
 $httpcode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-$jsonArry = json_decode($json, true);
-print_r($jsonArry);
+if ($httpcode === 200) {
+    $jsonArray = json_decode($json, true);
+    print_r($jsonArray);
+}
 ```
 ###### Result
 ```php
