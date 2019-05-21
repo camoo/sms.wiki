@@ -67,20 +67,20 @@ $data = array(
 'from' => 'YourCompany',
 'message' => 'Hello Kmer World! Déjà vu!',
 );
-$ch = curl_init();
-curl_setopt($ch, CURLOPT_URL, 'https://api.camoo.cm/v1/sms.json');
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-            'User-Agent : CamooSms/ApiClient',
-            'X-Api-Key : 592595095' ,
-            'X-Api-Secret: 79b89479847b9798479494984'
-        ]);
 
+$ch = curl_init('https://api.camoo.cm/v1/sms.json');
+curl_setopt($ch, CURLOPT_HTTPHEADER, array(
+            'User-Agent:CamooSms/ApiClient',
+            'X-Api-Key:592595095' ,
+            'X-Api-Secret:79b89479847b9798479494984'
+        ));
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 curl_setopt($ch, CURLOPT_POST, 1);
 curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($data, '', '&'));
 curl_setopt($ch, CURLOPT_TIMEOUT, 30);
 $json = curl_exec($ch);
 $httpcode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+curl_close($ch);
 if ($httpcode === 200) {
     $jsonArray = json_decode($json, true);
     print_r($jsonArray);
@@ -110,3 +110,5 @@ array (
   ),
 )
 ```
+# GPG Entcryption
+You can encrypt your message to ensure an end to end encryption of you message between your server and ours. To do so, just import  our SMS GPG key `132EC701D1F9409D`
