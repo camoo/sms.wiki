@@ -110,5 +110,5 @@ array (
   ),
 )
 ```
-# GPG Entcryption
+# GPG Encryption
 You can encrypt your message to ensure an end to end encryption of you message between your server and ours. To do so, just import  our SMS GPG key `132EC701D1F9409D`
