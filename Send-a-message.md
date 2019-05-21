@@ -63,8 +63,6 @@ $ curl -X POST https://api.camoo.cm/v1/sms.json` \
 ###### Example PHP-cUrl
 ```php
 $data = array(
-'api_key' => '592595095',
-'api_secret' => '79b89479847b9798479494984',
 'to' => '+237612345678',
 'from' => 'YourCompany',
 'message' => 'Hello Kmer World! Déjà vu!',
