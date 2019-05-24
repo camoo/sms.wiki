@@ -20,6 +20,8 @@ $asDestinationNumbers =['+237612345678', '+237698765432','...']; // numbers can 
      $xResPonse = $oMessage->send();
      if (property_exists($xResPonse, 'sms') && $xResPonse->sms->code === 200) {
          $axMsgSent[] = $xNumber;
+         $message_id     = \Camoo\Sms\Lib\Utils::getMessageKey($xResponse, 'message_id');
+         //@TODO save message-id in the database
      } else { 
          $asError[] = $xNumber;
      } 
