@@ -13,6 +13,7 @@ $asDestinationNumbers =['+237612345678', '+237698765432','...']; // numbers can 
  
  foreach ($asDestinationNumbers as $xNumber ) { 
      $iCount++;
+      call_user_func(\Camoo\Sms\Constants::CLEAR_OBJECT); // new in version 3.1.2
      $oMessage = \Camoo\Sms\Message::create('YOUR_API_KEY', 'YOUR_API_SECRET');
      $oMessage->from ='YourCompany';
      $oMessage->message ='Hello Kmer World! Déjà vu!';
